@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Property Risk Lookup</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1>Property Risk Lookup</h1>
+          <p class="sub">
+            Enter an address to estimate distances to nearby fire infrastructure and water, and infer
+            neighborhood signals using OpenStreetMap data.
+          </p>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>Search</h2>
+          <form id="searchForm" class="form">
+            <label class="label" for="addressInput">Address</label>
+            <div class="row">
+              <input
+                id="addressInput"
+                name="address"
+                class="input"
+                placeholder="123 Main St, City, State"
+                autocomplete="street-address"
+                required
+              />
+              <button id="searchBtn" class="btn primary" type="submit">Lookup</button>
+            </div>
+            <div class="hint">
+              Tip: be specific (street + city + state) for best results.
+            </div>
+          </form>
+
+          <div id="status" class="status" aria-live="polite"></div>
+
+          <div id="results" class="results hidden">
+            <h3>Results</h3>
+
+            <div class="kv">
+              <div class="k">Resolved location</div>
+              <div class="v" id="resolvedLocation">—</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="kv">
+              <div class="k">Nearest fire hydrant</div>
+              <div class="v" id="hydrantResult">—</div>
+            </div>
+            <div class="kv">
+              <div class="k">Nearest fire station</div>
+              <div class="v" id="stationResult">—</div>
+            </div>
+            <div class="kv">
+              <div class="k">Nearest body of water</div>
+              <div class="v" id="waterResult">—</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="kv">
+              <div class="k">Subdivision?</div>
+              <div class="v" id="subdivisionResult">—</div>
+            </div>
+            <div class="kv">
+              <div class="k">Gated community?</div>
+              <div class="v" id="gatedResult">—</div>
+            </div>
+            <div class="kv">
+              <div class="k">Property size</div>
+              <div class="v" id="propertySizeResult">—</div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="smallprint" id="dataNotes">
+              Data is best-effort from OpenStreetMap. Some areas may have missing hydrants/parcels.
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="cardHeader">
+            <h2>Previous addresses</h2>
+            <div class="actions">
+              <button id="clearHistoryBtn" class="btn subtle" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <input
+              id="historyFilter"
+              class="input"
+              placeholder="Filter history…"
+              autocomplete="off"
+            />
+          </div>
+
+          <ul id="historyList" class="history" aria-label="Previous addresses list"></ul>
+          <div id="historyEmpty" class="empty">No previous addresses yet.</div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>
+          Uses OpenStreetMap services (Nominatim + Overpass). Please avoid rapid repeated lookups.
+        </span>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
